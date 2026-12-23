@@ -304,12 +304,38 @@ function render() {
     };
   });
 
+  function resolveSmartTitle(url, explicitTitle) {
+    if (explicitTitle && explicitTitle.trim() && explicitTitle.trim() !== url) {
+      return explicitTitle.trim();
+    }
+    const relHit = (snapshot?.releases || []).find((r) => r.url === url);
+    if (relHit?.title) return relHit.title;
+    const dropHit = (snapshot?.star_drops || []).find((d) => d.url === url || d.alt_url === url);
+    if (dropHit?.title) return dropHit.title;
+    try {
+      const segs = new URL(url).pathname.split("/").filter(Boolean);
+      const last = segs[segs.length - 1] || "";
+      if (last && !last.startsWith("~") && !/^\d+$/.test(last)) {
+        const cleaned = last
+          .replace(/\.[a-z0-9]{2,5}$/i, "")
+          .replace(/[%+\-_]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (cleaned.length >= 3) {
+          return cleaned.replace(/\b\w/g, (c) => c.toUpperCase());
+        }
+      }
+    } catch {}
+    return url;
+  }
+
   const bmForm = document.getElementById("bm-form");
   if (bmForm) {
     bmForm.onsubmit = async (e) => {
       e.preventDefault();
       const url = document.getElementById("bm-url").value.trim();
-      const title = document.getElementById("bm-title").value.trim() || url;
+      const rawTitle = document.getElementById("bm-title").value.trim();
+      const title = resolveSmartTitle(url, rawTitle);
       const now = new Date().toISOString();
       let domain = "link";
       try { domain = new URL(url).hostname.replace(/^www\./, ""); } catch {}
@@ -329,9 +355,11 @@ if (sharedUrl && snapshot) {
   try { domain = new URL(sharedUrl).hostname.replace(/^www\./, ""); } catch {}
   snapshot.bookmarks = snapshot.bookmarks || [];
   if (!snapshot.bookmarks.some((b) => b.url === sharedUrl && !b.deleted)) {
+    const relHit = (snapshot.releases || []).find((r) => r.url === sharedUrl);
+    const dropHit = (snapshot.star_drops || []).find((d) => d.url === sharedUrl);
     snapshot.bookmarks.unshift({
       url: sharedUrl,
-      title: params.get("title") || sharedUrl,
+      title: params.get("title") || relHit?.title || dropHit?.title || sharedUrl,
       domain,
       tag: "shared",
       notes: "",
