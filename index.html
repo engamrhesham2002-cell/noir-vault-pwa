@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>NOIR VAULT</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span> NOIR VAULT</div>
+      <div class="row">
+        <button class="btn sm hidden" id="btn-install" style="border-color:#dc2626;color:#f87171;">Install</button>
+        <button class="btn sm" id="btn-refresh">Sync</button>
+        <button class="btn sm" id="btn-panic">Lock</button>
+      </div>
+    </header>
+
+    <main class="container" id="app"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="laptop"><span>■</span>Laptop</button>
+      <button class="nav-item" data-tab="releases"><span>▲</span>New</button>
+      <button class="nav-item" data-tab="stars"><span>★</span>Stars</button>
+      <button class="nav-item" data-tab="bookmarks"><span>◆</span>Saved</button>
+      <button class="nav-item" data-tab="sync"><span>⚙</span>Sync</button>
+    </nav>
+
+    <div class="panic hidden" id="panic-overlay">
+      <div style="color:#c9d1d9;border-bottom:1px solid #21262d;padding-bottom:10px;margin-bottom:16px;">
+        SYS-NOTES // OFFLINE INDEX
+      </div>
+      <div>[OK] Local cache verified</div>
+      <div>[OK] Storage usage: nominal</div>
+      <div>[OK] Background tasks: idle</div>
+      <div style="margin-top:40px;color:#484f58;">Double-tap screen to unlock</div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
