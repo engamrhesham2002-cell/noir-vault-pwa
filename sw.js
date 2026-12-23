@@ -1,4 +1,4 @@
-const CACHE = "noir-vault-pwa-v2";
+const CACHE = "noir-vault-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
